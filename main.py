@@ -1,5 +1,4 @@
-def main():
-    print("Hello from end-to-end-conversational-chatbot-langchain!")
+from app import main
 
 
 if __name__ == "__main__":

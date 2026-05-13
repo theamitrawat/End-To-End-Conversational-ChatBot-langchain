@@ -18,11 +18,16 @@ The app lets a user enter a Groq API key, choose a free Groq model, and chat wit
 
 ```text
 .
+|-- app.py
 |-- main.py
+|-- .streamlit/
+|   |-- config.toml
+|   |-- secrets.toml.example
 |-- notebook/
 |   |-- chatbot.py
 |-- requirements.txt
 |-- pyproject.toml
+|-- runtime.txt
 |-- README.md
 ```
 
@@ -60,20 +65,26 @@ Create a `.env` file if you want to store your API key locally:
 GROQ_API_KEY="your_groq_api_key_here"
 ```
 
-Note: The current Streamlit app asks for the API key in the sidebar, so you can also paste it directly in the app.
+The Streamlit app also asks for the API key in the sidebar, so you can paste it directly in the app while testing.
+
+For Streamlit Community Cloud, add this in **App settings > Secrets**:
+
+```toml
+GROQ_API_KEY = "your_groq_api_key_here"
+```
 
 ## Run The App
 
 Use this command from the project folder:
 
 ```powershell
-.\.venv\Scripts\streamlit.exe run notebook\chatbot.py
+.\.venv\Scripts\streamlit.exe run app.py
 ```
 
 If your virtual environment is already activated, you can run:
 
 ```powershell
-streamlit run notebook\chatbot.py
+streamlit run app.py
 ```
 
 Then open the local URL shown in the terminal, usually:
@@ -101,14 +112,36 @@ groq/compound
 ## Important Notes
 
 - Do not upload your real `.env` file to GitHub.
+- Do not upload `.streamlit/secrets.toml` to GitHub.
 - Keep your Groq API key secret.
 - If your API key is exposed, delete it from Groq Console and create a new one.
 
-## Main File
+## Streamlit Deployment
+
+When creating the app on Streamlit Community Cloud:
+
+```text
+Repository: your GitHub repository
+Branch: main
+Main file path: app.py
+Python version: 3.10
+```
+
+This repository includes the required deployment files:
+
+```text
+app.py
+requirements.txt
+runtime.txt
+.streamlit/config.toml
+.streamlit/secrets.toml.example
+```
+
+## Main App File
 
 The main chatbot app is here:
 
 ```text
-notebook/chatbot.py
+app.py
 ```
 
